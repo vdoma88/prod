@@ -103,14 +103,19 @@
     },
     {
       "id": "FS-006",
-      "status": "active",
+      "status": "review",
       "owner": "Codex",
       "branch": "flame/FS-006-codex",
       "depends_on": [],
       "write": [
         "tools/animatic/"
       ],
-      "acceptance": "Черновая визуализация 1.7 по данным #111. 90 с, 2700 кадров, стерео, встроенные титры. Без публикации урока и имитации голоса."
+      "acceptance": "Черновая визуализация 1.7 по данным #111. 90 с, 2700 кадров, стерео, встроенные титры. Без публикации урока и имитации голоса.",
+      "pr": "https://github.com/vdoma88/prod/pull/116",
+      "head_sha": "21365009a68c5acf7a86d8dfc9b63b34d98d7d23",
+      "artifacts": [
+        "https://github.com/vdoma88/prod/actions/runs/49585433825/artifacts/16901103956"
+      ]
     }
   ]
 }
