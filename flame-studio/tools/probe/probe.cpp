@@ -13,13 +13,14 @@ int main() {
     pcm.exceptions(std::ios::badbit | std::ios::failbit);
     std::vector<unsigned char> frame(width*height*3);
     for(int n=0;n<300;++n) {
+        const int sway=int(15*std::sin(n*0.19));
         const bool mark=n==30 || n==270;
         const auto range=timeline.range(n).value();
         for(int y=0;y<height;++y) for(int x=0;x<width;++x) {
             auto pixel=frame.data()+3*(y*width+x);
             if(mark) { std::fill_n(pixel,3,255); continue; }
             int dx=x-960, h=648-y;
-            int bend=h>0 ? h*int(15*std::sin(n*0.19))/220 : 0;
+            int bend=h>0 ? h*sway/220 : 0;
             int u=dx-bend;
             int glow=1000000/(10000+dx*dx+(h-85)*(h-85));
             int r=13+glow,g=10+glow/2,b=16+glow/8;
