@@ -1,0 +1,46 @@
+name: Flame animatic
+on:
+  pull_request:
+    paths:
+      - 'flame-studio/tools/animatic/**'
+      - '.github/workflows/flame-animatic.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 5ec2508933e80d1de14188e9ff9646799180a99d
+          path: script-source
+          sparse-checkout: flame-studio/lessons/1.7
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Render
+        shell: bash
+        working-directory: flame-studio/tools/animatic
+        run: |
+          cp ../../../script-source/flame-studio/lessons/1.7/captions.vtt .
+          python3 titles.py
+          g++ -std=c++20 -O3 -Wall scene.cpp -o scene
+          ./scene | ffmpeg -v error -f rawvideo -pix_fmt rgb24 -s 1280x720 -r 30 -i - -vf "ass=titles.ass" -c:v libx264 -preset veryfast -crf 17 -pix_fmt yuv420p silent.mp4
+          test "$(stat -c%s room.pcm)" = 17280000
+          ffmpeg -v error -i silent.mp4 -f s16le -ar 48000 -ac 2 -i room.pcm -c:v copy -c:a aac -b:a 192k -movflags +faststart Flame-1.7.mp4
+          ffmpeg -v error -xerror -i Flame-1.7.mp4 -f null -
+          ffprobe -v error -show_streams -of json Flame-1.7.mp4 > streams.json
+          python3 -c 'import json; v,a=json.load(open("streams.json"))["streams"]; print(v["nb_frames"],a["channels"],a["duration"]); assert int(v["nb_frames"])==2700 and a["channels"]==2 and float(a["duration"])==90 and float(v["duration"])==90'
+          ffmpeg -v error -ss 72 -i Flame-1.7.mp4 -frames:v 1 comparison.jpg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Flame-1.7
+          path: |
+            flame-studio/tools/animatic/Flame-1.7.mp4
+            flame-studio/tools/animatic/comparison.jpg
+            flame-studio/tools/animatic/captions.vtt
+            flame-studio/tools/animatic/streams.json
+          retention-days: 30
