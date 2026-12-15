@@ -13,7 +13,8 @@
       ],
       "acceptance": "Сборка и CTest в Release, границы 90 с",
       "owner": "Codex",
-      "branch": "codex/flame-studio-bootstrap"
+      "branch": "codex/flame-studio-bootstrap",
+      "pr": "https://github.com/vdoma88/prod/pull/110"
     },
     {
       "id": "FS-010",
@@ -25,7 +26,7 @@
       "write": [
         "src/render/"
       ],
-      "acceptance": "300 кадров RGB24 1920×1080, метки на кадрах 30 и 270, одинаковый результат повторного запуска"
+      "acceptance": "300 кадров RGB24 1920×1080, метки на кадрах 30 и 270, одинаковый результат повторного запуска; video.rgb без заголовка, RGB8 по каналам R,G,B вперемежку, строки сверху вниз без выравнивания, 30 fps, нумерация с 0, белая вспышка на один кадр."
     },
     {
       "id": "FS-020",
@@ -37,17 +38,19 @@
       "write": [
         "src/audio/"
       ],
-      "acceptance": "PCM s16le stereo 48 кГц, 480000 отсчётов на канал, сигналы на 48000 и 432000, без клиппинга"
+      "acceptance": "PCM s16le stereo 48 кГц, 480000 отсчётов на канал, сигналы на 48000 и 432000, без клиппинга; audio.pcm без заголовка, чередование L,R, нумерация с 0, длительность каждого сигнала 480 отсчётов на канал."
     },
     {
       "id": "FS-030",
-      "status": "queued",
+      "status": "active",
       "suggested": "Antigravity",
       "depends_on": [],
       "write": [
         "lessons/1.7/"
       ],
-      "acceptance": "Текст и WebVTT на 90 с, сверка с куратором, отсутствие пересечений субтитров"
+      "acceptance": "Текст и WebVTT на 90 с, сверка с куратором, отсутствие пересечений субтитров",
+      "owner": "Antigravity",
+      "branch": "flame/FS-030-antigravity"
     },
     {
       "id": "FS-040",
