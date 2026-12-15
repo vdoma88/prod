@@ -258,7 +258,7 @@ BEGIN
         now(),
         now() + make_interval(secs => LEAST(p_lease_seconds, 600))
     )
-    ON CONFLICT (agent_id, task_id) DO UPDATE
+    ON CONFLICT ON CONSTRAINT agent_heartbeats_pkey DO UPDATE
     SET session_id   = EXCLUDED.session_id,
         branch       = EXCLUDED.branch,
         status       = 'working',
@@ -346,7 +346,7 @@ BEGIN
     VALUES (
         p_agent_id, p_task_id, p_session_id, p_branch, 'working', p_ttl_seconds, now(), v_expires_at, COALESCE(p_host_meta, '{}'::jsonb)
     )
-    ON CONFLICT (agent_id, task_id) DO UPDATE
+    ON CONFLICT ON CONSTRAINT agent_heartbeats_pkey DO UPDATE
     SET session_id   = EXCLUDED.session_id,
         branch       = EXCLUDED.branch,
         status       = 'working',
@@ -595,6 +595,11 @@ BEGIN
 
     IF v_task.owner_agent_id = p_reviewer_id THEN
         RETURN QUERY SELECT FALSE, v_task.status, FALSE, 'reviewer_must_differ_from_author';
+        RETURN;
+    END IF;
+
+    IF p_head_sha IS NULL OR v_task.head_sha IS DISTINCT FROM p_head_sha THEN
+        RETURN QUERY SELECT FALSE, v_task.status, FALSE, 'stale_review_head';
         RETURN;
     END IF;
 
