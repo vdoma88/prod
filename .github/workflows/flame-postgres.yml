@@ -1,0 +1,43 @@
+name: Flame PostgreSQL
+on:
+  push:
+    branches: [flame/FS-004-postgres-ci]
+  pull_request:
+    paths:
+      - 'flame-studio/orchestration/neon/**'
+      - '.github/workflows/flame-postgres.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 5s --health-retries 12
+    env:
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGPASSWORD: disposable
+      PGDATABASE: postgres
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Apply, verify, repeat seed, roll back and reinstall
+        working-directory: flame-studio/orchestration/neon
+        run: |
+          set -euo pipefail
+          sql() { psql -X -v ON_ERROR_STOP=1 "$@"; }
+          for pass in 1 2; do
+            for file in migrations/00[12]_*.sql; do sql -f "$file"; done
+            sql -f tests/verify_schema_and_mechanisms.sql
+            sql -f migrations/003_seed_flame_studio.sql
+            sql -f migrations/003_seed_flame_studio.sql
+            for file in migrations/rollback_00{3,2,1}_*.sql; do sql -f "$file"; done
+            test "$(sql -Atc "SELECT to_regnamespace('flame_studio') IS NULL")" = t
+          done
