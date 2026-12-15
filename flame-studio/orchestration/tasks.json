@@ -100,6 +100,17 @@
       "checks": [
         "https://github.com/vdoma88/prod/actions/runs/49583136922"
       ]
+    },
+    {
+      "id": "FS-006",
+      "status": "active",
+      "owner": "Codex",
+      "branch": "flame/FS-006-codex",
+      "depends_on": [],
+      "write": [
+        "tools/animatic/"
+      ],
+      "acceptance": "Черновая визуализация 1.7 по данным #111. 90 с, 2700 кадров, стерео, встроенные титры. Без публикации урока и имитации голоса."
     }
   ]
 }
