@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "tasks": [
+    {
+      "id": "FS-001",
+      "status": "review",
+      "suggested": "Codex",
+      "depends_on": [],
+      "write": [
+        "include/flame/",
+        "tests/",
+        "CMakeLists.txt"
+      ],
+      "acceptance": "Сборка и CTest в Release, границы 90 с",
+      "owner": "Codex",
+      "branch": "codex/flame-studio-bootstrap",
+      "pr": "https://github.com/vdoma88/prod/pull/110"
+    },
+    {
+      "id": "FS-010",
+      "status": "queued",
+      "suggested": "Antigravity",
+      "depends_on": [
+        "FS-001"
+      ],
+      "write": [
+        "src/render/"
+      ],
+      "acceptance": "300 кадров RGB24 1920×1080, метки на кадрах 30 и 270, одинаковый результат повторного запуска; video.rgb без заголовка, RGB8 по каналам R,G,B вперемежку, строки сверху вниз без выравнивания, 30 fps, нумерация с 0, белая вспышка на один кадр."
+    },
+    {
+      "id": "FS-020",
+      "status": "queued",
+      "suggested": "Codex",
+      "depends_on": [
+        "FS-001"
+      ],
+      "write": [
+        "src/audio/"
+      ],
+      "acceptance": "PCM s16le stereo 48 кГц, 480000 отсчётов на канал, сигналы на 48000 и 432000, без клиппинга; audio.pcm без заголовка, чередование L,R, нумерация с 0, длительность каждого сигнала 480 отсчётов на канал."
+    },
+    {
+      "id": "FS-030",
+      "status": "review",
+      "suggested": "Antigravity",
+      "depends_on": [],
+      "write": [
+        "lessons/1.7/"
+      ],
+      "acceptance": "Текст и WebVTT на 90 с, сверка с куратором, отсутствие пересечений субтитров",
+      "owner": "Antigravity",
+      "branch": "flame/FS-030-antigravity",
+      "pr": "https://github.com/vdoma88/prod/pull/111",
+      "head_sha": "5ec2508933e80d1de14188e9ff9646799180a99d"
+    },
+    {
+      "id": "FS-040",
+      "status": "queued",
+      "suggested": "Codex",
+      "depends_on": [
+        "FS-010",
+        "FS-020"
+      ],
+      "write": [
+        "src/export/",
+        "CMakeLists.txt",
+        "tests/export/"
+      ],
+      "acceptance": "Собрать пробу M1, проверить обе метки после декодирования"
+    },
+    {
+      "id": "FS-050",
+      "status": "queued",
+      "suggested": "Antigravity",
+      "depends_on": [
+        "FS-030",
+        "FS-040"
+      ],
+      "write": [
+        "lessons/1.7/",
+        "src/render/",
+        "src/audio/",
+        "CMakeLists.txt"
+      ],
+      "acceptance": "Пилот M2, отчёт и одобрение автора"
+    },
+    {
+      "id": "FS-005",
+      "status": "review",
+      "owner": "Codex",
+      "branch": "flame/FS-005-codex",
+      "depends_on": [],
+      "write": [
+        "tools/probe/"
+      ],
+      "acceptance": "Автономная проверка синхронизации на синтетических данных до интеграции M1. Собрать C++20, закодировать 10 с и проверить обе метки после декодирования. Не закрывать FS-010, FS-020 и FS-040 этой проверкой.",
+      "pr": "https://github.com/vdoma88/prod/pull/115",
+      "head_sha": "6164c04dcc1d60a007f77731432d30c22897b5dd",
+      "checks": [
+        "https://github.com/vdoma88/prod/actions/runs/49583136922"
+      ]
+    },
+    {
+      "id": "FS-006",
+      "status": "review",
+      "owner": "Codex",
+      "branch": "flame/FS-006-codex",
+      "depends_on": [],
+      "write": [
+        "tools/animatic/"
+      ],
+      "acceptance": "Черновая визуализация 1.7 по данным #111. 90 с, 2700 кадров, стерео, встроенные титры. Без публикации урока и имитации голоса.",
+      "pr": "https://github.com/vdoma88/prod/pull/116",
+      "head_sha": "21365009a68c5acf7a86d8dfc9b63b34d98d7d23",
+      "artifacts": [
+        "https://github.com/vdoma88/prod/actions/runs/49585433825/artifacts/16901103956"
+      ]
+    }
+  ]
+}

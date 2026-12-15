@@ -1,0 +1,4 @@
+/build*/
+/exports/
+/raw/
+.env*
