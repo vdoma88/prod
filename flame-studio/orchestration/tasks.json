@@ -84,20 +84,6 @@
         "CMakeLists.txt"
       ],
       "acceptance": "Пилот M2, отчёт и одобрение автора"
-    },
-    {
-      "id": "FS-003",
-      "status": "review",
-      "owner": "Antigravity",
-      "suggested": "Antigravity",
-      "branch": "flame/FS-003-antigravity",
-      "depends_on": [],
-      "write": [
-        "orchestration/neon/"
-      ],
-      "acceptance": "Инструкция Neon MCP, проект SQL для 9 таблиц в схеме flame_studio и тесты на одноразовой базе. Проверить циклы, конкуренцию, границы путей, истечение аренды и повторные события. До переключения единственный источник статусов — tasks.json. Без подключения к рабочей БД, применения миграций на сервере и публикации секретов.",
-      "pr": "https://github.com/vdoma88/prod/pull/113",
-      "head_sha": "530b2c3ec300b42f89c2cde4359bce2be6805b09"
     }
   ]
 }
