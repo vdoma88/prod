@@ -18,7 +18,7 @@ ctest --test-dir build -C Release --output-on-failure
 
 | Путь | Назначение |
 |---|---|
-| orchestration/ | Очередь, правила диспетчера и отчёты |
+| orchestration/ | Очередь, правила координации Codex и Antigravity (Gemini Neon) и отчёты |
 | include/flame/ и tests/ | Общие контракты времени и тесты |
 | lessons/1.7/ | Сценарий, реплики, интервалы и описание источников |
 | src/render/ | Будущий генератор кадров |
