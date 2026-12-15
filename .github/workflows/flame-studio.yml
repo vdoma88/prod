@@ -1,0 +1,28 @@
+name: Flame Studio
+on:
+  pull_request:
+    paths:
+      - 'flame-studio/**'
+      - '.github/workflows/flame-studio.yml'
+  push:
+    branches: [main, codex/flame-studio-bootstrap, flame/FS-002-ci]
+    paths:
+      - 'flame-studio/**'
+      - '.github/workflows/flame-studio.yml'
+permissions:
+  contents: read
+jobs:
+  release:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: cmake -S flame-studio -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON -DCMAKE_CXX_EXTENSIONS=OFF
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure --no-tests=error
