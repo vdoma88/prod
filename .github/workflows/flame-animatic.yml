@@ -1,7 +1,9 @@
 name: Flame animatic
 on:
-  push:
-    branches: [flame/FS-006-codex]
+  pull_request:
+    paths:
+      - 'flame-studio/tools/animatic/**'
+      - '.github/workflows/flame-animatic.yml'
 permissions:
   contents: read
 jobs:
