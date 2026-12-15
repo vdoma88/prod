@@ -1,0 +1,272 @@
+{
+  "lesson_id": "1.7",
+  "title": "Наблюдение за пламенем",
+  "task_id": "FS-030",
+  "base_sha": "4cadc13aa9d1c4f6061424a721cc7b0f435c5bf0",
+  "timeline": {
+    "fps": 30,
+    "sample_rate": 48000,
+    "samples_per_frame": 1600,
+    "duration_seconds": 90,
+    "total_frames": 2700,
+    "total_samples_per_channel": 4320000,
+    "interval_convention": "[begin, end)",
+    "resolution": "1920x1080",
+    "future_resolution": "3840x2160"
+  },
+  "shots": [
+    {
+      "id": "SH-01",
+      "name": "Проявление свечи из темноты",
+      "start_sec": 0,
+      "end_sec": 8,
+      "start_frame": 0,
+      "end_frame": 240,
+      "start_sample": 0,
+      "end_sample": 384000,
+      "camera": {
+        "shot_size": "medium_macro",
+        "focal_length_mm_eq": 85,
+        "motion": "static_2s_then_slow_push_in_3pct",
+        "elevation_deg": 0
+      },
+      "lighting": {
+        "key_source": "candle_flame_only",
+        "exposure_fade": "-3EV_to_0EV_over_3.5s",
+        "color_temp_k": 2050,
+        "volumetric_scatter": "low_warm_halo"
+      },
+      "subject": "Тонкая 5-мм восковая свеча из натурального пчелиного воска проявляется из тёплой темноты; верхние 10-12 мм стержня подсвечены изнутри.",
+      "transitions": {
+        "in": "fade_from_black_0.5s",
+        "out": "cross_dissolve_0.6s"
+      },
+      "audio": {
+        "voiceover": false,
+        "ambience": "quiet_room_tone_fade_in",
+        "sfx": "none"
+      },
+      "narration_cue_ids": [],
+      "on_screen_text": null
+    },
+    {
+      "id": "SH-02",
+      "name": "Макроплан фитиля",
+      "start_sec": 8,
+      "end_sec": 18,
+      "start_frame": 240,
+      "end_frame": 540,
+      "start_sample": 384000,
+      "end_sample": 864000,
+      "camera": {
+        "shot_size": "extreme_macro",
+        "focal_length_mm_eq": 105,
+        "motion": "locked_micro_focus_hold",
+        "elevation_deg": 2
+      },
+      "lighting": {
+        "key_source": "flame_base_and_wax_meniscus",
+        "exposure_fade": "constant",
+        "color_temp_k": 2100,
+        "volumetric_scatter": "subtle_near_wick_tip"
+      },
+      "subject": "Хлопковый плетёный фитиль длиной ~6 мм, лунка расплавленного пчелиного воска, тёмный внутренний конус и синяя прифитильная зона; 10-секундная пауза наблюдения.",
+      "transitions": {
+        "in": "cross_dissolve_0.6s",
+        "out": "direct_cut_on_motion"
+      },
+      "audio": {
+        "voiceover": false,
+        "ambience": "quiet_room_tone_and_micro_convection",
+        "sfx": "none"
+      },
+      "narration_cue_ids": [],
+      "on_screen_text": null
+    },
+    {
+      "id": "SH-03",
+      "name": "Медленное приближение",
+      "start_sec": 18,
+      "end_sec": 35,
+      "start_frame": 540,
+      "end_frame": 1050,
+      "start_sample": 864000,
+      "end_sample": 1680000,
+      "camera": {
+        "shot_size": "macro_full_flame",
+        "focal_length_mm_eq": 90,
+        "motion": "continuous_slow_push_in_ease_out",
+        "elevation_deg": 4
+      },
+      "lighting": {
+        "key_source": "steady_candle_flame",
+        "exposure_fade": "constant",
+        "color_temp_k": 2050,
+        "volumetric_scatter": "soft_vertical_plume_glow"
+      },
+      "subject": "Плавное приближение к полному контуру пламени: видны три цветовые зоны, фактура тёплого воска и мягкая тень от подсвечника.",
+      "transitions": {
+        "in": "direct_cut_on_motion",
+        "out": "soft_dissolve_0.4s"
+      },
+      "audio": {
+        "voiceover": true,
+        "ambience": "quiet_room_tone_ducked_under_vo",
+        "sfx": "none"
+      },
+      "narration_cue_ids": ["C01", "C02", "C03"],
+      "on_screen_text": null
+    },
+    {
+      "id": "SH-04",
+      "name": "Неподвижная камера, ровное пламя",
+      "start_sec": 35,
+      "end_sec": 50,
+      "start_frame": 1050,
+      "end_frame": 1500,
+      "start_sample": 1680000,
+      "end_sample": 2400000,
+      "camera": {
+        "shot_size": "close_up_standard",
+        "focal_length_mm_eq": 85,
+        "motion": "locked_off_static",
+        "elevation_deg": 0
+      },
+      "lighting": {
+        "key_source": "steady_candle_flame",
+        "exposure_fade": "constant",
+        "color_temp_k": 2050,
+        "volumetric_scatter": "medium_soft_aureole"
+      },
+      "subject": "Эталонное спокойное горение тонкой 5-мм свечи без сквозняка; симметричный вытянутый контур, затем 2.8 с тишины для мысленного описания.",
+      "transitions": {
+        "in": "soft_dissolve_0.4s",
+        "out": "match_cut_exact_framing"
+      },
+      "audio": {
+        "voiceover": true,
+        "ambience": "quiet_room_tone_ducked_under_vo",
+        "sfx": "none"
+      },
+      "narration_cue_ids": ["C04", "C05"],
+      "on_screen_text": null
+    },
+    {
+      "id": "SH-05",
+      "name": "Симуляция колебания",
+      "start_sec": 50,
+      "end_sec": 65,
+      "start_frame": 1500,
+      "end_frame": 1950,
+      "start_sample": 2400000,
+      "end_sample": 3120000,
+      "camera": {
+        "shot_size": "close_up_standard",
+        "focal_length_mm_eq": 85,
+        "motion": "locked_off_static",
+        "elevation_deg": 0
+      },
+      "lighting": {
+        "key_source": "tilted_dynamic_flame",
+        "exposure_fade": "constant",
+        "color_temp_k": 2000,
+        "volumetric_scatter": "shifted_right_with_plume"
+      },
+      "subject": "Физическая симуляция бокового потока воздуха слева направо: верхушка пламени отклоняется вправо на 18-22°, динамические тени на кромке воска смещаются.",
+      "transitions": {
+        "in": "match_cut_exact_framing",
+        "out": "split_screen_reveal_0.5s"
+      },
+      "audio": {
+        "voiceover": true,
+        "ambience": "room_tone_plus_subtle_air_draft_at_0.50_0.58",
+        "sfx": "subtle_laminar_air_cue"
+      },
+      "narration_cue_ids": ["C06", "C07", "C08"],
+      "on_screen_text": {
+        "text": "Симуляция • боковой поток воздуха",
+        "position": "top_left_safe_zone",
+        "start_sec": 50.5,
+        "end_sec": 64.5
+      }
+    },
+    {
+      "id": "SH-06",
+      "name": "Два фрагмента рядом в одном масштабе",
+      "start_sec": 65,
+      "end_sec": 80,
+      "start_frame": 1950,
+      "end_frame": 2400,
+      "start_sample": 3120000,
+      "end_sample": 3840000,
+      "camera": {
+        "shot_size": "split_screen_1_to_1",
+        "focal_length_mm_eq": 85,
+        "motion": "locked_off_static_dual",
+        "elevation_deg": 0
+      },
+      "lighting": {
+        "key_source": "matched_left_steady_right_tilted",
+        "exposure_fade": "constant",
+        "color_temp_k": 2050,
+        "volumetric_scatter": "matched_dual_halos"
+      },
+      "subject": "Сравнение 1:1 в одном масштабе: слева эталон SH-04 (ровное горение), справа SH-05 (симуляция потока воздуха), 3.8 с пауза на фиксацию двух различий.",
+      "transitions": {
+        "in": "split_screen_reveal_0.5s",
+        "out": "cross_dissolve_to_card_0.5s"
+      },
+      "audio": {
+        "voiceover": true,
+        "ambience": "quiet_room_tone_ducked_under_vo",
+        "sfx": "none"
+      },
+      "narration_cue_ids": ["C09", "C10"],
+      "on_screen_text": {
+        "text": "1. Ровное горение | 2. Симуляция • поток воздуха",
+        "position": "bottom_panel_labels",
+        "start_sec": 65.5,
+        "end_sec": 79.5
+      }
+    },
+    {
+      "id": "SH-07",
+      "name": "Вопрос на экране и задание",
+      "start_sec": 80,
+      "end_sec": 90,
+      "start_frame": 2400,
+      "end_frame": 2700,
+      "start_sample": 3840000,
+      "end_sample": 4320000,
+      "camera": {
+        "shot_size": "editorial_title_card_over_bokeh",
+        "focal_length_mm_eq": 85,
+        "motion": "static_defocused_flame_bg",
+        "elevation_deg": 0
+      },
+      "lighting": {
+        "key_source": "soft_defocused_amber_bokeh",
+        "exposure_fade": "gentle_tail_dim_at_88.8s",
+        "color_temp_k": 2000,
+        "volumetric_scatter": "soft_vignette"
+      },
+      "subject": "Вопрос на экране и приглашение выполнить задание без зажигания свечи, разделив факт и гипотезу.",
+      "transitions": {
+        "in": "cross_dissolve_to_card_0.5s",
+        "out": "hold_clean_tail_to_frame_2700"
+      },
+      "audio": {
+        "voiceover": true,
+        "ambience": "quiet_room_tone_fade_out_88.8_to_90.0",
+        "sfx": "none"
+      },
+      "narration_cue_ids": ["C11", "C12"],
+      "on_screen_text": {
+        "text": "Что вы наблюдали, а что предположили? / Задание без зажигания свечи • запишите факт и гипотезу отдельно",
+        "position": "center_safe_zone",
+        "start_sec": 80.3,
+        "end_sec": 90.0
+      }
+    }
+  ]
+}
