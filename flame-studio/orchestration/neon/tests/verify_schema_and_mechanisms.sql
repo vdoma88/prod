@@ -154,6 +154,13 @@ BEGIN
         RAISE EXCEPTION 'Duplicate submit_pr was not deduplicated';
     END IF;
 
+    SELECT * INTO v_rev FROM flame_studio.record_review_and_complete(
+        'T-BASE', 'codex', 'old_head', 'approved', 'old_merge'
+    );
+    IF v_rev.accepted IS DISTINCT FROM FALSE OR v_rev.reason IS DISTINCT FROM 'stale_review_head' THEN
+        RAISE EXCEPTION 'Stale review must be rejected';
+    END IF;
+
     -- 12. Independent reviewer enforcement and completion releasing locks
     SELECT * INTO v_rev FROM flame_studio.record_review_and_complete(
         'T-BASE', 'antigravity', 'head_sha_1', 'approved', 'merge_sha_1'
