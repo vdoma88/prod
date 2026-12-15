@@ -42,7 +42,7 @@
     },
     {
       "id": "FS-030",
-      "status": "active",
+      "status": "review",
       "suggested": "Antigravity",
       "depends_on": [],
       "write": [
@@ -50,7 +50,9 @@
       ],
       "acceptance": "Текст и WebVTT на 90 с, сверка с куратором, отсутствие пересечений субтитров",
       "owner": "Antigravity",
-      "branch": "flame/FS-030-antigravity"
+      "branch": "flame/FS-030-antigravity",
+      "pr": "https://github.com/vdoma88/prod/pull/111",
+      "head_sha": "5ec2508933e80d1de14188e9ff9646799180a99d"
     },
     {
       "id": "FS-040",
